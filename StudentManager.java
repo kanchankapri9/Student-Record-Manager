@@ -54,15 +54,55 @@ public class StudentManager {
 
     }
 
-    // ! This main funtion is for testing purpose, comment it or delete it after use.
-    public static void main(String[] args) {
-        StudentManager sm = new StudentManager();
+    // Search Student Methodc
+    public void searchStudent() throws IOException {
+        BufferedReader br = new BufferedReader(new FileReader(file));
+        System.out.println("Enter the roll number to search the student You are looking for ? hmmm?");
+        int rollNo = sc.nextInt();
+        String line;
+        boolean found = false;
 
-        try {
-            // sm.addStudent();
-            sm.viewStudent();
-        } catch (IOException e) {
-            System.out.println("Error while adding student: " + e.getMessage());
+         while ((line = br.readLine()) != null) {
+            String[] data = line.split(",");
+            if (Integer.parseInt(data[0]) == rollNo) {
+                System.out.println("Found: " + data[1] + " | Marks: " + data[2]);
+                found = true;
+                break;
+            }
         }
+
+        if (!found) System.out.println("Student not found!");
+        br.close();
+    }
+
+
+    // Delete Student
+    public void deleteStudent() throws IOException {
+        System.out.print("Enter Roll No to delete: ");
+        int r = sc.nextInt();
+
+        File tempFile = new File("temp.txt");
+        BufferedReader br = new BufferedReader(new FileReader(file));
+        BufferedWriter bw = new BufferedWriter(new FileWriter(tempFile));
+
+        String line;
+        boolean deleted = false;
+
+        while ((line = br.readLine()) != null) {
+            String[] data = line.split(",");
+            if (Integer.parseInt(data[0]) != r) {
+                bw.write(line + "\n");
+            } else {
+                deleted = true;
+            }
+        }
+
+        bw.close();
+        br.close();
+        file.delete();
+        tempFile.renameTo(file);
+
+        if (deleted) System.out.println("Record deleted!");
+        else System.out.println("Roll not found!");
     }
 }
