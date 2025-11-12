@@ -1,82 +1,80 @@
+// StudentManager.java
+// Handles all file operations and implements StudentsOperations
 
 import java.io.*;
 import java.util.*;
 
-public class StudentManager {
+public class StudentManager implements StudentsOperations {
 
-    Scanner sc = new Scanner(System.in); // Created a scanner class for user input
-    File file = new File("students.txt"); // Created a ref object of file student.txt, 
+    Scanner sc = new Scanner(System.in); 
+    File file = new File("students.txt"); 
 
-    // * If you just give a filename (without a full path), like "students.txt", it will look for or create the file in your current working directory.
-    
     // addStudent() method 
-    public void addStudent() throws IOException { // handeled Input and output exception using throws keyword
-        FileWriter fw = new FileWriter(file, true); // true argument is used to tell that append data in the existing file
+    @Override
+    public void addStudent() throws IOException { 
+        FileWriter fw = new FileWriter(file, true); 
 
-        System.out.println("Enter the ROll no.:");
+        System.out.print("Enter Roll No.: ");
         int rollNo = sc.nextInt();
-        sc.nextLine(); // ! consume leftover newline
+        sc.nextLine(); // consume leftover newline
 
-        System.out.println("Enter Student name: ");
+        System.out.print("Enter Student Name: ");
         String name = sc.nextLine();
 
-        System.out.println("Enter marks:");
+        System.out.print("Enter Marks: ");
         double marks = sc.nextDouble();
 
         String data = rollNo + ", " + name + ", " + marks + "\n";
-
         fw.write(data);
         fw.close();
-
-        System.out.println("Student Added Successfully!\n");
+        System.out.println("✅ Student Added Successfully!\n");
         System.out.println(data);
     }
 
-    // viewStudent() method
+    // viewStudents() method
+    @Override
     public void viewStudent() throws IOException {
         BufferedReader br = new BufferedReader(new FileReader(file));
 
         String line;
-
         System.out.println("\nRoll | Name | Marks");
         System.out.println("-------------------");
 
         while ((line = br.readLine()) != null) {
-            String[] data = line.split(","); // its splits the string into parts and store each part in array.  
-            // "rollno, name, marks" --> "rollno" , "name" , "marks"
-
-            System.out.println(data[0] + " | " + data[1] + " | " + data[2]);
-            System.out.println();
+            String[] data = line.split(",");
+            System.out.println(data[0].trim() + " | " + data[1].trim() + " | " + data[2].trim());
         }
 
         br.close();
         System.out.println();
-
     }
 
-    // Search Student Methodc
+    // searchStudent() method
+    @Override
     public void searchStudent() throws IOException {
         BufferedReader br = new BufferedReader(new FileReader(file));
-        System.out.println("Enter the roll number to search the student You are looking for ? hmmm?");
+        System.out.print("Enter the roll number to search: ");
         int rollNo = sc.nextInt();
+
         String line;
         boolean found = false;
 
-         while ((line = br.readLine()) != null) {
+        while ((line = br.readLine()) != null) {
             String[] data = line.split(",");
-            if (Integer.parseInt(data[0]) == rollNo) {
-                System.out.println("Found: " + data[1] + " | Marks: " + data[2]);
+            if (Integer.parseInt(data[0].trim()) == rollNo) {
+                System.out.println("✅ Found: " + data[1].trim() + " | Marks: " + data[2].trim());
                 found = true;
                 break;
             }
         }
 
-        if (!found) System.out.println("Student not found!");
+        if (!found)
+            System.out.println("❌ Student not found!");
         br.close();
     }
 
-
-    // Delete Student
+    // deleteStudent() method
+    @Override
     public void deleteStudent() throws IOException {
         System.out.print("Enter Roll No to delete: ");
         int r = sc.nextInt();
@@ -90,7 +88,7 @@ public class StudentManager {
 
         while ((line = br.readLine()) != null) {
             String[] data = line.split(",");
-            if (Integer.parseInt(data[0]) != r) {
+            if (Integer.parseInt(data[0].trim()) != r) {
                 bw.write(line + "\n");
             } else {
                 deleted = true;
@@ -102,7 +100,9 @@ public class StudentManager {
         file.delete();
         tempFile.renameTo(file);
 
-        if (deleted) System.out.println("Record deleted!");
-        else System.out.println("Roll not found!");
+        if (deleted) 
+            System.out.println("🗑️ Record deleted successfully!");
+        else 
+            System.out.println("❌ Roll number not found!");
     }
 }

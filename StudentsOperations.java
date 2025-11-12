@@ -7,7 +7,7 @@ public interface StudentsOperations {
     
     void addStudent() throws IOException;
 
-    void viewStudents() throws IOException;
+    void viewStudent() throws IOException;
 
     void searchStudent() throws IOException;
 
