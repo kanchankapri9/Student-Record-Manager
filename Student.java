@@ -1,6 +1,6 @@
 // blue print for storing student data
 
-public class Student { // private variables (for data hiding)
+public class Student {                 // private variables (for data hiding)
     private String name;
     private int rollNumber;
     private double marks;
@@ -16,7 +16,7 @@ public class Student { // private variables (for data hiding)
         return name;
     }
 
-    public int getrollNumber() {
+    public int getollNumber() {
         return rollNumber;
     }
 
